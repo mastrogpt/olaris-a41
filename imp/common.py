@@ -105,9 +105,10 @@ def post_text(text, action, meta=None, collection=None, sep=None, filter=None):
         msg["filter"] = filter
         print(msg)
 
-        # a temp file
+    # a temp file
     res = None
     with tempfile.NamedTemporaryFile(mode='w+', delete=True) as temp_file:
+        pathlib.Path("last_post.json").write_text(json.dumps(msg, indent=2))
         temp_file.write(json.dumps(msg))
         temp_file.flush() 
         cmd = ["ops", "invoke", action, "-P", temp_file.name ]
